@@ -1,31 +1,29 @@
 import random
 import string
 
-print("\n===== PASSWORD GENERATOR =====\n")
+print("\n========== PASSWORD GENERATOR ==========\n")
+
+all_characters = string.ascii_letters + string.digits + string.punctuation
 
 while True:
-
     try:
-        password_length = int(input("Enter Password Length: "))
+        length = int(input("Enter the password length: "))
 
-        if password_length <= 0:
-            print("Please enter a number greater than 0")
+        if length < 1:
+            print("Length must be greater than 0!\n")
             continue
 
-        characters = string.ascii_letters + string.digits + string.punctuation
+        # Generate password using list comprehension
+        password = ''.join(random.choice(all_characters) for _ in range(length))
 
-        generated_password = ""
-
-        for i in range(password_length):
-            generated_password += random.choice(characters)
-
-        print("\nGenerated Password:", generated_password)
+        print(f"\nYour Generated Password: {password}")
 
     except ValueError:
-        print("\nPlease enter a valid number!")
+        print("\nInvalid input! Please enter numbers only.")
+        continue
 
-    again = input("\nGenerate another password? (yes/no): ").lower()
+    choice = input("\nDo you want to generate another password? (yes/no): ").strip().lower()
 
-    if again != "yes":
-        print("\nThank You For Using Password Generator")
+    if choice != "yes":
+        print("\nExiting Password Generator... Thank You!")
         break
